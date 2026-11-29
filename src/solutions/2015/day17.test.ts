@@ -1,5 +1,4 @@
-import { describe, it } from "@std/testing/bdd";
-import { expect } from "@std/expect";
+import { it, expect, describe } from "bun:test";
 import { Day17Year2015 } from "./day17.ts";
 import { loadInput } from "../../common/index.ts";
 

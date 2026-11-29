@@ -1,5 +1,4 @@
 /data
 .vscode
-deno.lock
 .DS_Store
-todo.todo
+node_modules

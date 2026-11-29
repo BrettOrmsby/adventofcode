@@ -1,10 +1,12 @@
-import { exists } from "@std/fs/exists";
-import { parse } from "@std/flags";
+import { exists, writeFile, appendFile } from "node:fs/promises";
+import { exit } from "node:process";
+import { parseArgs as utilParseArgs } from "util";
 
 const { year, day } = parseArgs();
+
 if (year === -1 || day === -1) {
   console.error("Invalid usage: deno task setup <year> <day>");
-  Deno.exit(-1);
+  exit(-1);
 }
 const normalizedDay = day.toString().padStart(2, "0");
 
@@ -29,13 +31,13 @@ export class Day${normalizedDay}Year${year} implements Solution {
     first(input: string): number {
         return -1;
     }
-    
+
     second(input: string): number {
         return -1;
     }
 }
 `);
-  Deno.writeFile(solutionPath, data);
+  writeFile(solutionPath, data);
   console.log("Created Solution");
 } else {
   console.error("Error: Solution Exists");
@@ -43,8 +45,7 @@ export class Day${normalizedDay}Year${year} implements Solution {
 
 if (!testExists) {
   const encoder = new TextEncoder();
-  const data = encoder.encode(`import { describe, it } from "@std/testing/bdd";
-import { expect } from "@std/expect";
+  const data = encoder.encode(`import { it, expect, describe } from "bun:test";
 import { Day${normalizedDay}Year${year} } from "./day${normalizedDay}.ts";
 import { loadInput } from "../../common/index.ts";
 
@@ -66,7 +67,7 @@ describe("${year} day ${normalizedDay}", () => {
     })
 })
 `);
-  Deno.writeFile(testPath, data);
+  writeFile(testPath, data);
   console.log("Created Test");
 } else {
   console.error("Error: Test Exists");
@@ -75,7 +76,7 @@ describe("${year} day ${normalizedDay}", () => {
 if (indexFileExists && !solutionExists) {
   const encoder = new TextEncoder();
   const data = encoder.encode(`\nexport * from "./day${normalizedDay}.ts";`);
-  Deno.writeFile(indexFile, data, { append: true });
+  appendFile(indexFile, data);
   console.log("Added imports to index.ts file");
 } else if (!indexFileExists) {
   console.error("Error: index.ts file does not exits");
@@ -90,22 +91,30 @@ interface CLIArguments {
   day: number;
 }
 function parseArgs(): CLIArguments {
-  const args = Deno.args;
-
-  const stringArgs = ["year", "day"];
-  const alias = {
-    year: "y",
-    day: "d",
-  };
-
-  const parsedArgs = parse(args, {
-    alias,
-    string: stringArgs,
-    stopEarly: false,
-    "--": true,
-  });
-
-  const year = Number(parsedArgs._[0] || parsedArgs.year || -1);
-  const day = Number(parsedArgs._[1] || parsedArgs.day || -1);
-  return { year, day };
+  try {
+    const { values, positionals } = utilParseArgs({
+      args: Bun.argv,
+      options: {
+        year: {
+          type: "string",
+        },
+        y: {
+          type: "string",
+        },
+        day: {
+          type: "string",
+        },
+        d: {
+          type: "string",
+        },
+      },
+      allowPositionals: true,
+    });
+    const year = Number(values.year || values.y || positionals[2] || -1);
+    const day = Number(values.day || values.d || positionals[3] || -1);
+    return { year, day };
+  } catch {
+    console.error("Invalid arguments");
+    exit(-1);
+  }
 }

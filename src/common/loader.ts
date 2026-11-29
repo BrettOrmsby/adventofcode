@@ -1,9 +1,10 @@
-import { join, dirname, fromFileUrl } from "@std/path";
-import { Solution } from "./solution.ts";
+import { join } from "node:path";
+import { readFile } from "node:fs/promises";
+import { type Solution } from "./solution.ts";
+import { exit } from "node:process";
 
 export async function loadInput(year: number, day: number): Promise<string> {
   const dayFileName = `day${day.toString().padStart(2, "0")}.txt`;
-  const __dirname = dirname(fromFileUrl(import.meta.url));
   const solutionPath = join(
     __dirname,
     "..",
@@ -12,12 +13,16 @@ export async function loadInput(year: number, day: number): Promise<string> {
     year.toString(),
     dayFileName,
   );
-  return await Deno.readTextFile(solutionPath);
+  try {
+    return (await readFile(solutionPath)).toString();
+  } catch {
+    console.error("Problem does not exist");
+    exit(-1);
+  }
 }
 
 export async function loadSolution(year: number, day: number) {
   const dayFileName = `day${day.toString().padStart(2, "0")}.ts`;
-  const __dirname = dirname(fromFileUrl(import.meta.url));
   const solutionPath = join(
     __dirname,
     "..",
