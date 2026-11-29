@@ -48,7 +48,7 @@ export class Day14Year2015 implements Solution {
     }
 
     return Math.max(
-      ...Object.values(states).map((reindeer) => reindeer.distance)
+      ...Object.values(states).map((reindeer) => reindeer.distance),
     );
   }
 
@@ -95,7 +95,7 @@ export class Day14Year2015 implements Solution {
     }
 
     return Math.max(
-      ...Object.values(states).map((reindeer) => reindeer.points)
+      ...Object.values(states).map((reindeer) => reindeer.points),
     );
   }
 
@@ -103,7 +103,7 @@ export class Day14Year2015 implements Solution {
     const data: Record<string, ReindeerSpeed> = {};
     for (const line of input.split("\n")) {
       const [_, name, speed, flyTime, restTime] = line.match(
-        /^(.+?) can fly (\d+) .+? (\d+) .+? (\d+) .+?$/
+        /^(.+?) can fly (\d+) .+? (\d+) .+? (\d+) .+?$/,
       )!;
       data[name] = {
         speed: Number(speed),

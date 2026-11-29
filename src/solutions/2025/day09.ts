@@ -27,7 +27,7 @@ export class Day09Year2025 implements Solution {
       x1: number,
       y1: number,
       x2: number,
-      y2: number
+      y2: number,
     ): boolean => {
       for (let i = 0; i < data.length; i++) {
         const start = data[i];
@@ -36,7 +36,7 @@ export class Day09Year2025 implements Solution {
           aStart: number,
           aEnd: number,
           bStart: number,
-          bEnd: number
+          bEnd: number,
         ) =>
           // If a start and end are not both less than b start and end
           !(

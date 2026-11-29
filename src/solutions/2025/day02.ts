@@ -33,7 +33,7 @@ export class Day02Year2025 implements Solution {
         const maxPartitionSize = Math.max(Math.floor(strNumber.length / 2), 1);
         const invalidRegex = new RegExp(
           `^(\\d{1,${maxPartitionSize}})\\1+$`,
-          "g"
+          "g",
         );
         if (invalidRegex.test(strNumber)) {
           sumInvalid += id;

@@ -67,7 +67,7 @@ export class Graph<T> {
       if (map.has(key)) return map.get(key)!;
       const sum = this.outEdges(n).reduce(
         (sum, n) => sum + dfs(n, includes),
-        0
+        0,
       );
       map.set(key, sum);
 
@@ -75,7 +75,7 @@ export class Graph<T> {
     };
 
     const includes = Object.fromEntries(
-      include.map((include) => [include, false])
+      include.map((include) => [include, false]),
     );
     return dfs(from, includes);
   }

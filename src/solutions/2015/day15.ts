@@ -54,7 +54,7 @@ export class Day15Year2015 implements Solution {
         recurse(
           index + 1,
           remaining - i,
-          calories + i * ingredients[index].calories
+          calories + i * ingredients[index].calories,
         );
       }
     };
@@ -66,7 +66,7 @@ export class Day15Year2015 implements Solution {
   private parseData(input: string): Ingredient[] {
     return input.split("\n").map((line: string): Ingredient => {
       const [_, capacity, durability, flavour, texture, calories] = line.match(
-        /(-?\d+), .+? (-?\d+), .+? (-?\d+), .+? (-?\d+), .+? (-?\d+)/
+        /(-?\d+), .+? (-?\d+), .+? (-?\d+), .+? (-?\d+), .+? (-?\d+)/,
       )!;
       return {
         capacity: Number(capacity),
@@ -80,7 +80,7 @@ export class Day15Year2015 implements Solution {
 
   private cookieScore(
     ingredientCounts: number[],
-    ingredients: Ingredient[]
+    ingredients: Ingredient[],
   ): number {
     const ingredientSums: Ingredient = {
       capacity: 0,

@@ -25,11 +25,7 @@ interface ToggleCommand {
 }
 
 type Command =
-  | CpyCommand
-  | IncCommand
-  | DecCommand
-  | JnzCommand
-  | ToggleCommand;
+  CpyCommand | IncCommand | DecCommand | JnzCommand | ToggleCommand;
 
 export class Day23Year2016 implements Solution {
   // This solution uses the main code from day 12, but the

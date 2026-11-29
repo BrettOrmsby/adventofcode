@@ -71,7 +71,7 @@ export class Day16Year2015 implements Solution {
       return Object.fromEntries(
         line
           .matchAll(/(\w+): (\d+)/g)
-          .map((match) => [match[1], Number(match[2])])
+          .map((match) => [match[1], Number(match[2])]),
       );
     });
   }

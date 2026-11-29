@@ -55,7 +55,7 @@ export class Day07Year2025 implements Solution {
         line.split("").reduce((arr, char, i) => {
           if (char !== ".") arr.push(i);
           return arr;
-        }, [] as number[])
+        }, [] as number[]),
       )
       .filter((line) => line.length != 0);
     return { size, parsedData };

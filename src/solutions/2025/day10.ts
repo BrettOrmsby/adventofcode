@@ -45,20 +45,20 @@ export class Day10Year2025 implements Solution {
     // I've found this is slower with memorization, so we are avoiding it
     const recurse = (
       joltage: number[],
-      buttonCombinations: Map<number, ButtonCombination[]>
+      buttonCombinations: Map<number, ButtonCombination[]>,
     ): number => {
       if (joltage.every((num) => num === 0)) return 0;
 
       const parityJoltageBits = parseInt(
         joltage.map((num) => (num % 2 === 0 ? "0" : "1")).join(""),
-        2
+        2,
       );
 
       let min = Infinity;
       for (const combination of buttonCombinations.get(parityJoltageBits) ||
         []) {
         const newJoltage = joltage.map(
-          (num, i) => (num - combination.buttonSums[i]) / 2
+          (num, i) => (num - combination.buttonSums[i]) / 2,
         );
         if (newJoltage.some((num) => num < 0)) continue;
 
@@ -74,7 +74,7 @@ export class Day10Year2025 implements Solution {
     for (const { joltage, buttons } of data) {
       const buttonCombinations = this.getButtonCombinations(
         buttons,
-        joltage.length
+        joltage.length,
       );
 
       // Organize combinations into a map by their bits (parity, odds=1)
@@ -124,7 +124,7 @@ export class Day10Year2025 implements Solution {
   // and an array of the counts each joltage item is pressed.
   private getButtonCombinations(
     buttons: number[],
-    joltageSize: number
+    joltageSize: number,
   ): Iterable<ButtonCombination> {
     const addButtonToArr = (button: number, arr: number[]) => {
       button
@@ -138,11 +138,11 @@ export class Day10Year2025 implements Solution {
     return combinations(buttons).map((buttonCombo): ButtonCombination => {
       const bits = buttonCombo.reduce(
         (prev, curr) => prev ^ curr,
-        buttonCombo[0] ^ buttonCombo[0]
+        buttonCombo[0] ^ buttonCombo[0],
       );
       const buttonSums = buttonCombo.reduce(
         (prev, curr) => addButtonToArr(curr, prev),
-        new Array(joltageSize).fill(0)
+        new Array(joltageSize).fill(0),
       );
       return {
         bits,

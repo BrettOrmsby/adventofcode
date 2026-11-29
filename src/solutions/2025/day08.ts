@@ -72,7 +72,7 @@ export class Day08Year2025 implements Solution {
     const [x1, y1, z1] = this.toNums(line1);
     const [x2, y2, z2] = this.toNums(line2);
     return Math.sqrt(
-      Math.pow(x1 - x2, 2) + Math.pow(y1 - y2, 2) + Math.pow(z1 - z2, 2)
+      Math.pow(x1 - x2, 2) + Math.pow(y1 - y2, 2) + Math.pow(z1 - z2, 2),
     );
   }
 }

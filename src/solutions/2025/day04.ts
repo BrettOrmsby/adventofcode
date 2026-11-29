@@ -9,7 +9,7 @@ export class Day04Year2025 implements Solution {
       .getNodes()
       .reduce(
         (sum, node) => (graph.outEdges(node).length < 4 ? sum + 1 : sum),
-        0
+        0,
       );
   }
 
