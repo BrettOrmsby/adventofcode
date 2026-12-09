@@ -52,10 +52,10 @@ async function run(year: number, day: number) {
   }
 
   console.time("first");
-  console.log(daySolution.first(input));
+  console.log(await daySolution.first(input));
   console.timeEnd("first");
 
   console.time("second");
-  console.log(daySolution.second(input));
+  console.log(await daySolution.second(input));
   console.timeEnd("second");
 }
