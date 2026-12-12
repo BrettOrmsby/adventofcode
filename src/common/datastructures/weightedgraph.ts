@@ -17,6 +17,13 @@ export class WeightedGraph<T> {
     }
   }
 
+  public hasNode(n: T) {
+    return this.graph.has(n);
+  }
+
+  public getNodes(): readonly T[] {
+    return [...this.graph.keys()]
+  }
   public addEdge(from: T, to: T, weight: number) {
     if (!this.graph.has(from)) {
       this.graph.set(from, new Map());
