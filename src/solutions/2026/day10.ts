@@ -1,4 +1,9 @@
-import { WeightedGraph, PriorityQueue, type Solution } from "../../common/index.ts";
+import {
+  WeightedGraph,
+  PriorityQueue,
+  type Solution,
+  Queue,
+} from "../../common/index.ts";
 
 interface RobotMap {
   graph: WeightedGraph<string>;
@@ -10,7 +15,7 @@ interface Point {
   x: number;
   y: number;
 }
-type PointNode = Point & {node: string};
+type PointNode = Point & { node: string };
 
 export class Day10Year2026 implements Solution {
   // Start by building out a weighted graph of each region.
@@ -99,28 +104,31 @@ export class Day10Year2026 implements Solution {
           const numbers = key.split(",");
           return { x: parseInt(numbers[0]!), y: parseInt(numbers[1]!) };
         };
-        let steps = 1;
-        let que: string[] = [toKey(safe)];
-        let heuristic = new Map<string, number>();
-        heuristic.set(que[0]!, 0);
-        let nextQue: string[] = [];
-        while (que.length) {
-          const bot = fromKey(que.pop()!);
 
-          for (const [xOff, yOff] of directions) {
-            const newPos = { x: bot.x + xOff, y: bot.y + yOff };
-            if (region[newPos.y]![newPos.x] === "#") continue;
-            const newKey = toKey(newPos);
-            if (!heuristic.has(newKey)) {
-              heuristic.set(newKey, steps);
-              nextQue.push(newKey);
+        const que = new Queue<string>();
+        let heuristic = new Map<string, number>();
+        let steps = 1;
+
+        const first = toKey(safe);
+        que.add(first);
+        heuristic.set(first, 0);
+
+        while (que.size()) {
+          const size = que.size();
+          for (let i = 0; i < size; i++) {
+            const bot = fromKey(que.remove()!);
+
+            for (const [xOff, yOff] of directions) {
+              const newPos = { x: bot.x + xOff, y: bot.y + yOff };
+              if (region[newPos.y]![newPos.x] === "#") continue;
+              const newKey = toKey(newPos);
+              if (!heuristic.has(newKey)) {
+                heuristic.set(newKey, steps);
+                que.add(newKey);
+              }
             }
           }
-          if (que.length === 0) {
-            que = nextQue;
-            nextQue = [];
-            steps++;
-          }
+          steps++;
         }
         return heuristic;
       });
@@ -135,7 +143,7 @@ export class Day10Year2026 implements Solution {
         );
 
       const start = JSON.stringify(robots);
-      let que = new PriorityQueue<string>()
+      let que = new PriorityQueue<string>();
       const costSoFar = new Map<string, number>();
       costSoFar.set(start, 0);
       que.add(start, heuristic(robots));

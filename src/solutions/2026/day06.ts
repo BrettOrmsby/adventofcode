@@ -1,4 +1,4 @@
-import { Graph, type Solution } from "../../common/index.ts";
+import { Graph, Queue, type Solution } from "../../common/index.ts";
 
 export class Day06Year2026 implements Solution {
   // Repeat through each layer of the graph from the outside
@@ -52,19 +52,20 @@ export class Day06Year2026 implements Solution {
       if (distances.has(node)) return;
       const distanceFromNode = new Map<string, number>()
 
-      let layer = [node];
+      const que = new Queue<string>();
+      que.add(node)
       let layers = 0;
-      while (layer.length) {
+      while (que.size()) {
         layers++;
-        const nextLayer = [];
-        for (const n of layer) {
+        let layerSize = que.size();
+        for (let i = 0; i < layerSize; i++) {
+          const n = que.remove()!;
           for (const nextLayerNode of graph.outEdges(n)) {
             if (distanceFromNode.has(nextLayerNode)) continue;
-            nextLayer.push(nextLayerNode);
+            que.add(nextLayerNode);
             distanceFromNode.set(nextLayerNode, layers);
           }
         }
-        layer = nextLayer;
       }
       distances.set(node, distanceFromNode);
     };
