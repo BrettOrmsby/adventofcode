@@ -1,4 +1,4 @@
-import { WeightedGraph, type Solution } from "../../common/index.ts";
+import { PriorityQueue, WeightedGraph, type Solution } from "../../common/index.ts";
 
 type Direction = "top" | "bottom" | "left" | "right";
 type Paths = Record<Direction, Record<Direction, number>>;
@@ -205,17 +205,17 @@ export class Day12Year2026 implements Solution {
       const dijkstra = (direction: Direction): Record<Direction, number> => {
         const distances = new Map<string, number>();
         const previous = new Map<string, string>();
-        const que = new Map<string, number>();
+        const que = new PriorityQueue<string>();
         for (let i = 0; i <= end; i++) {
           for (let j = 0; j <= end; j++) {
             const node = `${i},${j}`;
-            que.set(node, Infinity);
+            que.add(node, Infinity);
             distances.set(node, Infinity);
             previous.set(node, "");
           }
         }
         for (const mapExtension of mapExtensions) {
-          que.set(mapExtension, Infinity);
+          que.add(mapExtension, Infinity);
           distances.set(mapExtension, Infinity);
           previous.set(mapExtension, "");
         }
@@ -223,18 +223,11 @@ export class Day12Year2026 implements Solution {
         const startDirectionIndex = directionWords.indexOf(direction);
         const start = outerNodes[startDirectionIndex]!;
         previous.set(start, mapExtensions[startDirectionIndex]!);
-        que.set(start, 0);
+        que.updateOrAdd(start, 0);
         distances.set(start, 0);
 
-        while (que.size) {
-          const [current] = que
-            .entries()
-            .reduce(
-              (min: [string, number], curr: [string, number]) =>
-                min[1] < curr[1] ? min : curr,
-              ["", Infinity],
-            );
-          que.delete(current);
+        while (que.size()) {
+          const current = que.remove()!
 
           const [x, y] = current.split(",").map((n) => parseInt(n)) as [
             number,
@@ -279,7 +272,7 @@ export class Day12Year2026 implements Solution {
               (isMapExtension ? 0 : 1);
             if (alternative < distances.get(newNode)!) {
               distances.set(newNode, alternative);
-              que.set(newNode, alternative);
+              que.updateOrAdd(newNode, alternative);
               previous.set(newNode, current);
             }
           }
